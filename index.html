@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a1a">
+    <title>Tagada - Gym Tracker</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <h1>💪 Tagada</h1>
+            <p class="tagline">Your strength journal</p>
+        </header>
+
+        <!-- Main container -->
+        <main id="main-content">
+            <!-- Home screen - workout selection -->
+            <div id="home-screen" class="screen active">
+                <h2>Today's Workout</h2>
+                <div class="workout-buttons">
+                    <button class="workout-btn" data-workout="push">
+                        <span class="emoji">🔥</span>
+                        <span>Push Day</span>
+                        <small>Chest & Triceps</small>
+                    </button>
+                    <button class="workout-btn" data-workout="pull">
+                        <span class="emoji">💪</span>
+                        <span>Pull Day</span>
+                        <small>Back & Biceps</small>
+                    </button>
+                    <button class="workout-btn" data-workout="legs">
+                        <span class="emoji">🦵</span>
+                        <span>Leg Day</span>
+                        <small>Quads, Hams & Calves</small>
+                    </button>
+                </div>
+                <button id="view-history-btn" class="secondary-btn">View History</button>
+            </div>
+
+            <!-- Workout screen -->
+            <div id="workout-screen" class="screen">
+                <button id="back-to-home" class="back-btn">← Back</button>
+                <h2 id="workout-title"></h2>
+                <div id="exercises-container"></div>
+                <button id="save-workout-btn" class="primary-btn">Save Workout</button>
+            </div>
+
+            <!-- History screen -->
+            <div id="history-screen" class="screen">
+                <button id="back-to-home-history" class="back-btn">← Back</button>
+                <h2>Workout History</h2>
+                <div id="history-container"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Load Dexie from CDN -->
+    <script src="https://unpkg.com/dexie@3.2.4/dist/dexie.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Register service worker for offline support
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed'));
+        }
+    </script>
+</body>
+</html>
